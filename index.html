@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UsiWaqt Ride - Real-Time Ride Sharing</title>
+    <!-- PWA Config -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0a0e">
+    <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/4/4b/Icon-flash.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Ionicons for modern icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+
+    <!-- Dynamic Background simulating a map/live environment -->
+    <div class="map-background">
+        <div class="glow-orb driver-orb"></div>
+        <div class="glow-orb passenger-orb"></div>
+        <div class="map-grid"></div>
+    </div>
+
+    <!-- Main Application UI -->
+    <div class="app-container">
+        <!-- Top App Bar -->
+        <header class="app-header glass-panel">
+            <div class="logo">
+                <ion-icon name="flash" class="neon-icon"></ion-icon>
+                <span>UsiWaqt</span>
+            </div>
+            <div class="profile-btn">
+                <img src="https://i.pravatar.cc/100?img=3" alt="Profile" class="avatar">
+            </div>
+        </header>
+
+        <!-- Live Status Indicator -->
+        <div class="live-status">
+            <span class="pulsing-dot"></span>
+            <span>42 rides happening right now</span>
+        </div>
+
+        <!-- Main Interaction Panel -->
+        <main class="bottom-sheet glass-panel">
+            <div class="sheet-handle"></div>
+            
+            <!-- Mode Switcher -->
+            <div class="role-switcher">
+                <button class="role-btn active" id="btn-passenger">
+                    <ion-icon name="search"></ion-icon> Need a Ride
+                </button>
+                <button class="role-btn" id="btn-driver">
+                    <ion-icon name="car"></ion-icon> Offering a Ride
+                </button>
+            </div>
+
+            <!-- Passenger View: Find a Ride -->
+            <div id="passenger-view" class="view-section active">
+                <div class="input-group glass-input">
+                    <ion-icon name="location"></ion-icon>
+                    <input type="text" placeholder="Where do you want to go right now?" id="destination-input">
+                    <button class="action-btn icon-only"><ion-icon name="arrow-forward"></ion-icon></button>
+                </div>
+                
+                <div class="section-title">
+                    <h3>Live Drivers Nearby</h3>
+                    <span class="badge">Instant Match</span>
+                </div>
+
+                <div class="ride-list">
+                    <!-- Ride Card 1 -->
+                    <div class="ride-card glass-panel interactive">
+                        <div class="driver-info">
+                            <img src="https://i.pravatar.cc/100?img=11" alt="Rahul" class="driver-avatar">
+                            <div>
+                                <h4>Rahul K. <span class="rating"><ion-icon name="star"></ion-icon> 4.8</span></h4>
+                                <p class="car-details">White Swift Dzire • 2 seats left</p>
+                            </div>
+                        </div>
+                        <div class="route-info">
+                            <div class="route-line">
+                                <span class="dot origin"></span>
+                                <span class="line"></span>
+                                <span class="dot dest"></span>
+                            </div>
+                            <div class="route-text">
+                                <p><strong>From:</strong> Cyber Hub</p>
+                                <p><strong>To:</strong> Huda City Centre</p>
+                            </div>
+                        </div>
+                        <div class="ride-action">
+                            <div class="price">₹40 <span>est. share</span></div>
+                            <button class="action-btn primary pulse-animation">Join Trip</button>
+                        </div>
+                    </div>
+
+                    <!-- Ride Card 2 -->
+                    <div class="ride-card glass-panel interactive">
+                        <div class="driver-info">
+                            <img src="https://i.pravatar.cc/100?img=47" alt="Priya" class="driver-avatar">
+                            <div>
+                                <h4>Priya S. <span class="rating"><ion-icon name="star"></ion-icon> 4.9</span></h4>
+                                <p class="car-details">Red Baleno • 1 seat left</p>
+                            </div>
+                        </div>
+                        <div class="route-info">
+                            <div class="route-line">
+                                <span class="dot origin"></span>
+                                <span class="line"></span>
+                                <span class="dot dest"></span>
+                            </div>
+                            <div class="route-text">
+                                <p><strong>From:</strong> Udyog Vihar</p>
+                                <p><strong>To:</strong> MG Road</p>
+                            </div>
+                        </div>
+                        <div class="ride-action">
+                            <div class="price">₹50 <span>est. share</span></div>
+                            <button class="action-btn primary outline">Join Trip</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Driver View: Post a Trip -->
+            <div id="driver-view" class="view-section hidden">
+                <div class="driver-status">
+                    <div class="status-ring">
+                        <ion-icon name="car" class="large-icon"></ion-icon>
+                    </div>
+                    <h3>Start Broadcasting</h3>
+                    <p>Let passengers know where you are heading.</p>
+                </div>
+
+                <div class="post-trip-form">
+                    <div class="input-group glass-input">
+                        <ion-icon name="navigate" class="accent-color"></ion-icon>
+                        <input type="text" value="Current Location" readonly class="readonly-input">
+                    </div>
+                    <div class="input-line"></div>
+                    <div class="input-group glass-input">
+                        <ion-icon name="location"></ion-icon>
+                        <input type="text" placeholder="Drop-off Destination" id="driver-destination">
+                    </div>
+
+                    <div class="seats-selector">
+                        <span>Available Seats:</span>
+                        <div class="counter glass-panel">
+                            <button class="counter-btn" id="seat-minus"><ion-icon name="remove"></ion-icon></button>
+                            <span id="seat-count">2</span>
+                            <button class="counter-btn" id="seat-plus"><ion-icon name="add"></ion-icon></button>
+                        </div>
+                    </div>
+
+                    <button class="action-btn primary full-width neon-glow" id="btn-broadcast">
+                        <ion-icon name="radio"></ion-icon> Broadcast Live Route
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Broadcasting Active Overlay -->
+    <div id="broadcast-overlay" class="overlay hidden glass-panel">
+        <div class="broadcasting-ui">
+            <div class="radar">
+                <div class="sweep"></div>
+                <ion-icon name="car" class="center-icon"></ion-icon>
+            </div>
+            <h2>Live on Map</h2>
+            <p>Waiting for passengers going your way...</p>
+            
+            <div class="passenger-request hidden" id="incoming-request">
+                <div class="req-header">New Request!</div>
+                <div class="req-body">
+                    <img src="https://i.pravatar.cc/100?img=12" alt="Amit" class="req-avatar">
+                    <div class="req-details">
+                        <h4>Amit V.</h4>
+                        <p>Joining from DLF Phase 3</p>
+                    </div>
+                </div>
+                <div class="req-actions">
+                    <button class="action-btn reject">Decline</button>
+                    <button class="action-btn accept">Accept & Share</button>
+                </div>
+            </div>
+
+            <button class="action-btn outline stop-btn" id="btn-stop-broadcast">
+                Stop Broadcasting
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js').then(registration => {
+            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+          }, err => {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>
