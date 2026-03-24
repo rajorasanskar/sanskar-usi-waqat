@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UsiWaqt Ride - Real-Time Ride Sharing</title>
+    <title>UsiWaqt Ride - Find a ride, Right Now.</title>
     <!-- PWA Config -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0a0a0e">
@@ -11,201 +11,241 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <!-- Ionicons for modern icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="landing.css">
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </head>
 <body>
 
-    <!-- Dynamic Background simulating a map/live environment -->
-    <div class="map-background">
-        <div class="glow-orb driver-orb"></div>
-        <div class="glow-orb passenger-orb"></div>
-        <div class="map-grid"></div>
+    <!-- Dynamic Background -->
+    <div class="parallax-bg" id="parallax-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="grid-layer"></div>
     </div>
 
-    <!-- Main Application UI -->
-    <div class="app-container">
-        <!-- Top App Bar -->
-        <header class="app-header glass-panel">
-            <div class="logo">
-                <ion-icon name="flash" class="neon-icon"></ion-icon>
-                <span>UsiWaqt</span>
-            </div>
-            <div class="profile-btn">
-                <img src="https://i.pravatar.cc/100?img=3" alt="Profile" class="avatar">
-            </div>
-        </header>
+    <!-- Navigation -->
+    <nav class="navbar reveal">
+        <div class="logo">
+            <ion-icon name="flash" class="neon-icon"></ion-icon>
+            <span>UsiWaqt</span>
+        </div>
+        <a href="app.html" class="nav-btn">Open App</a>
+    </nav>
 
-        <!-- Live Status Indicator -->
-        <div class="live-status">
-            <span class="pulsing-dot"></span>
-            <span>42 rides happening right now</span>
+    <!-- Hero Section -->
+    <header class="section hero">
+        <div class="hero-content reveal">
+            <div class="badge">Instant Ride Sharing</div>
+            <h1 class="hero-title">
+                Find a ride.<br>
+                <span class="gradient-text">Right Now.</span>
+            </h1>
+            <p class="hero-subtitle">No pre-booking. No waiting. Instantly match with drivers heading your way and share the cost.</p>
+            <div class="cta-group">
+                <a href="app.html" class="btn primary-btn pulse-glow">
+                    Start Your Trip
+                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                </a>
+                <a href="#features" class="btn secondary-btn">See How It Works</a>
+            </div>
+        </div>
+        
+        <!-- Floating Phone Mockup Effect -->
+        <div class="hero-visual reveal delay-1">
+            <div class="mockup glass-panel">
+                <div class="mockup-header">
+                    <ion-icon name="flash"></ion-icon> UsiWaqt Live
+                </div>
+                <div class="mockup-body">
+                    <div class="ping"></div>
+                    <div class="route-line-anim"></div>
+                    <div class="car-dot"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="section features" id="features">
+        <div class="section-header reveal">
+            <h2 class="section-title">Why UsiWaqt?</h2>
+            <p class="section-subtitle">We solve the "I need a ride right now" problem.</p>
         </div>
 
-        <!-- Main Interaction Panel -->
-        <main class="bottom-sheet glass-panel">
-            <div class="sheet-handle"></div>
-            
-            <!-- Mode Switcher -->
-            <div class="role-switcher">
-                <button class="role-btn active" id="btn-passenger">
-                    <ion-icon name="search"></ion-icon> Need a Ride
-                </button>
-                <button class="role-btn" id="btn-driver">
-                    <ion-icon name="car"></ion-icon> Offering a Ride
-                </button>
+        <div class="feature-grid">
+            <div class="feature-card glass-panel reveal fade-up">
+                <div class="icon-box"><ion-icon name="time"></ion-icon></div>
+                <h3>Zero Wait Time</h3>
+                <p>Don't wait 20 minutes for a cab. Jump into a ride that's already moving in your direction.</p>
             </div>
-
-            <!-- Passenger View: Find a Ride -->
-            <div id="passenger-view" class="view-section active">
-                <div class="input-group glass-input">
-                    <ion-icon name="location"></ion-icon>
-                    <input type="text" placeholder="Where do you want to go right now?" id="destination-input">
-                    <button class="action-btn icon-only"><ion-icon name="arrow-forward"></ion-icon></button>
-                </div>
-                
-                <div class="section-title">
-                    <h3>Live Drivers Nearby</h3>
-                    <span class="badge">Instant Match</span>
-                </div>
-
-                <div class="ride-list">
-                    <!-- Ride Card 1 -->
-                    <div class="ride-card glass-panel interactive">
-                        <div class="driver-info">
-                            <img src="https://i.pravatar.cc/100?img=11" alt="Rahul" class="driver-avatar">
-                            <div>
-                                <h4>Rahul K. <span class="rating"><ion-icon name="star"></ion-icon> 4.8</span></h4>
-                                <p class="car-details">White Swift Dzire • 2 seats left</p>
-                            </div>
-                        </div>
-                        <div class="route-info">
-                            <div class="route-line">
-                                <span class="dot origin"></span>
-                                <span class="line"></span>
-                                <span class="dot dest"></span>
-                            </div>
-                            <div class="route-text">
-                                <p><strong>From:</strong> Cyber Hub</p>
-                                <p><strong>To:</strong> Huda City Centre</p>
-                            </div>
-                        </div>
-                        <div class="ride-action">
-                            <div class="price">₹40 <span>est. share</span></div>
-                            <button class="action-btn primary pulse-animation">Join Trip</button>
-                        </div>
-                    </div>
-
-                    <!-- Ride Card 2 -->
-                    <div class="ride-card glass-panel interactive">
-                        <div class="driver-info">
-                            <img src="https://i.pravatar.cc/100?img=47" alt="Priya" class="driver-avatar">
-                            <div>
-                                <h4>Priya S. <span class="rating"><ion-icon name="star"></ion-icon> 4.9</span></h4>
-                                <p class="car-details">Red Baleno • 1 seat left</p>
-                            </div>
-                        </div>
-                        <div class="route-info">
-                            <div class="route-line">
-                                <span class="dot origin"></span>
-                                <span class="line"></span>
-                                <span class="dot dest"></span>
-                            </div>
-                            <div class="route-text">
-                                <p><strong>From:</strong> Udyog Vihar</p>
-                                <p><strong>To:</strong> MG Road</p>
-                            </div>
-                        </div>
-                        <div class="ride-action">
-                            <div class="price">₹50 <span>est. share</span></div>
-                            <button class="action-btn primary outline">Join Trip</button>
-                        </div>
-                    </div>
-                </div>
+            <div class="feature-card glass-panel reveal fade-up delay-1">
+                <div class="icon-box"><ion-icon name="wallet"></ion-icon></div>
+                <h3>Split the Cost</h3>
+                <p>Stop paying premium fares. Cost-sharing makes daily commutes incredibly affordable for everyone.</p>
             </div>
-
-            <!-- Driver View: Post a Trip -->
-            <div id="driver-view" class="view-section hidden">
-                <div class="driver-status">
-                    <div class="status-ring">
-                        <ion-icon name="car" class="large-icon"></ion-icon>
-                    </div>
-                    <h3>Start Broadcasting</h3>
-                    <p>Let passengers know where you are heading.</p>
-                </div>
-
-                <div class="post-trip-form">
-                    <div class="input-group glass-input">
-                        <ion-icon name="navigate" class="accent-color"></ion-icon>
-                        <input type="text" value="Current Location" readonly class="readonly-input">
-                    </div>
-                    <div class="input-line"></div>
-                    <div class="input-group glass-input">
-                        <ion-icon name="location"></ion-icon>
-                        <input type="text" placeholder="Drop-off Destination" id="driver-destination">
-                    </div>
-
-                    <div class="seats-selector">
-                        <span>Available Seats:</span>
-                        <div class="counter glass-panel">
-                            <button class="counter-btn" id="seat-minus"><ion-icon name="remove"></ion-icon></button>
-                            <span id="seat-count">2</span>
-                            <button class="counter-btn" id="seat-plus"><ion-icon name="add"></ion-icon></button>
-                        </div>
-                    </div>
-
-                    <button class="action-btn primary full-width neon-glow" id="btn-broadcast">
-                        <ion-icon name="radio"></ion-icon> Broadcast Live Route
-                    </button>
-                </div>
+            <div class="feature-card glass-panel reveal fade-up delay-2">
+                <div class="icon-box"><ion-icon name="car-sport"></ion-icon></div>
+                <h3>For Drivers Too</h3>
+                <p>Post your live route with one tap. Pick up passengers on your way and cover your fuel costs.</p>
             </div>
-
-        </main>
-    </div>
-
-    <!-- Broadcasting Active Overlay -->
-    <div id="broadcast-overlay" class="overlay hidden glass-panel">
-        <div class="broadcasting-ui">
-            <div class="radar">
-                <div class="sweep"></div>
-                <ion-icon name="car" class="center-icon"></ion-icon>
-            </div>
-            <h2>Live on Map</h2>
-            <p>Waiting for passengers going your way...</p>
-            
-            <div class="passenger-request hidden" id="incoming-request">
-                <div class="req-header">New Request!</div>
-                <div class="req-body">
-                    <img src="https://i.pravatar.cc/100?img=12" alt="Amit" class="req-avatar">
-                    <div class="req-details">
-                        <h4>Amit V.</h4>
-                        <p>Joining from DLF Phase 3</p>
-                    </div>
-                </div>
-                <div class="req-actions">
-                    <button class="action-btn reject">Decline</button>
-                    <button class="action-btn accept">Accept & Share</button>
-                </div>
-            </div>
-
-            <button class="action-btn outline stop-btn" id="btn-stop-broadcast">
-                Stop Broadcasting
-            </button>
         </div>
-    </div>
+    </section>
 
-    <script src="app.js"></script>
+    <!-- Parallax Divider Section -->
+    <section class="section parallax-divider">
+        <div class="divider-content reveal">
+            <h2 class="huge-title">The Real-Time Commute Revolution</h2>
+        </div>
+    </section>
+
+    <!-- Driver vs Passenger Section -->
+    <section class="section split-section">
+        <div class="split-side passenger-side reveal fade-right">
+            <div class="split-content">
+                <div class="role-badge">Passenger</div>
+                <h2>Search & Join</h2>
+                <p>Enter your destination, see live drivers on the map, and tap to join their trip instantly.</p>
+            </div>
+            <div class="visual-img glass-panel">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=600" alt="Passenger inside moving car">
+            </div>
+        </div>
+        
+        <div class="split-side driver-side reveal fade-left delay-1">
+            <div class="split-content">
+                <div class="role-badge driver-badge">Driver</div>
+                <h2>Broadcast Your Route</h2>
+                <p>Going somewhere? Broadcast your route. Accept passing requests without detouring.</p>
+            </div>
+            <div class="visual-img glass-panel">
+                <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80&w=600" alt="Driver concentrating on the road">
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works (Steps) -->
+    <section class="section steps" id="how-it-works">
+        <div class="section-header reveal">
+            <h2 class="section-title">How UsiWaqt Works</h2>
+            <p class="section-subtitle">Hop in or drive off in just 3 easy steps.</p>
+        </div>
+        <div class="steps-container">
+            <div class="step-card reveal fade-right delay-1">
+                <div class="step-number">01</div>
+                <h3>Set Location</h3>
+                <p>Open the app and drop your pin. See exactly who's passing by your route right now.</p>
+            </div>
+            <div class="step-card reveal fade-right delay-2">
+                <div class="step-number">02</div>
+                <h3>Instant Match</h3>
+                <p>Ping a driver heading your way or broadcast your route to riders nearby. No waiting.</p>
+            </div>
+            <div class="step-card reveal fade-right delay-3">
+                <div class="step-number">03</div>
+                <h3>Share & Go</h3>
+                <p>Split the cost automatically. Save money daily while reducing traffic and carbon emissions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Safety Section -->
+    <section class="section safety" id="safety">
+        <div class="safety-content reveal fade-up">
+            <h2 class="section-title">Your Safety First</h2>
+            <p class="section-subtitle">Built with industry-leading security to ensure every ride is a safe one.</p>
+            
+            <div class="safety-grid">
+                <div class="safety-item glass-panel">
+                    <ion-icon name="shield-checkmark" class="accent-green"></ion-icon>
+                    <h4>Verified Profiles</h4>
+                    <p>Every user passes a multi-step verification including Govt ID and live selfies.</p>
+                </div>
+                <div class="safety-item glass-panel">
+                    <ion-icon name="location" class="accent-blue"></ion-icon>
+                    <h4>Live GPS Tracking</h4>
+                    <p>Every trip is tracked live. Share your detailed status with family in one tap.</p>
+                </div>
+                <div class="safety-item glass-panel">
+                    <ion-icon name="alert-circle" class="accent-red"></ion-icon>
+                    <h4>SOS Button</h4>
+                    <p>Instant 24/7 access to emergency services directly from the ride dashboard.</p>
+                </div>
+                <div class="safety-item glass-panel">
+                    <ion-icon name="star-half" class="accent-purple"></ion-icon>
+                    <h4>Community Ratings</h4>
+                    <p>A strictly monitored 2-way rating system ensures a respectful community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq" id="faq">
+        <div class="section-header reveal">
+            <h2 class="section-title">Got Questions?</h2>
+            <p class="section-subtitle">Everything you need to know about the instant commute.</p>
+        </div>
+        
+        <div class="faq-container reveal fade-up delay-1">
+            <div class="faq-item glass-panel">
+                <div class="faq-question">
+                    <h3>Is this like a regular taxi service?</h3>
+                    <ion-icon name="chevron-down"></ion-icon>
+                </div>
+                <div class="faq-answer">
+                    <p>No. UsiWaqt is peer-to-peer ride sharing. Drivers are regular commuters going to work or personal destinations, offering empty seats in their car to people going in the exact same direction.</p>
+                </div>
+            </div>
+            <div class="faq-item glass-panel">
+                <div class="faq-question">
+                    <h3>How is the price calculated?</h3>
+                    <ion-icon name="chevron-down"></ion-icon>
+                </div>
+                <div class="faq-answer">
+                    <p>Prices are strictly based on distance and fuel cost, divided by the number of seats. It is an affordable "cost-sharing" model rather than a profit-making business for the driver.</p>
+                </div>
+            </div>
+            <div class="faq-item glass-panel">
+                <div class="faq-question">
+                    <h3>Can I pre-book a ride for tomorrow?</h3>
+                    <ion-icon name="chevron-down"></ion-icon>
+                </div>
+                <div class="faq-answer">
+                    <p>UsiWaqt is focused on the "Right Now". You cannot pre-book. You just open the app when you need to leave, and match instantly with someone driving past you!</p>
+                </div>
+            </div>
+            <div class="faq-item glass-panel">
+                <div class="faq-question">
+                    <h3>What happens if I change my mind?</h3>
+                    <ion-icon name="chevron-down"></ion-icon>
+                </div>
+                <div class="faq-answer">
+                    <p>Since matches happen in seconds, cancellations affect your community score negatively. However, there are no heavy cancellation fees if done immediately.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <footer class="section footer-cta">
+        <div class="footer-content reveal">
+            <h2>Ready to move?</h2>
+            <p>Join thousands of instant commuters today.</p>
+            <a href="app.html" class="btn primary-btn large pulse-glow">Launch UsiWaqt Now</a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 UsiWaqt Ride. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="landing.js"></script>
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js').then(registration => {
-            console.log('ServiceWorker registration successful with scope: ', registration.scope);
-          }, err => {
-            console.log('ServiceWorker registration failed: ', err);
-          });
+          navigator.serviceWorker.register('sw.js');
         });
       }
     </script>

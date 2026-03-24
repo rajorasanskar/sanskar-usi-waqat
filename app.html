@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UsiWaqt - Ride Now</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/4/4b/Icon-flash.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+
+    <!-- Light Map Background (Simulated Google Maps style) -->
+    <div class="map-view">
+        <div class="map-texture"></div>
+        <div class="map-road map-road-1"></div>
+        <div class="map-road map-road-2"></div>
+        
+        <!-- Animated Cars on Map -->
+        <div class="map-car car-1">
+            <ion-icon name="car"></ion-icon>
+        </div>
+        <div class="map-car car-2">
+            <ion-icon name="car"></ion-icon>
+        </div>
+        
+        <!-- User Location Pin -->
+        <div class="user-location-pin">
+            <div class="pin-dot"></div>
+            <div class="pin-pulse"></div>
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <button class="nav-btn icon-btn shadow-btn" id="btn-menu">
+            <ion-icon name="menu-outline"></ion-icon>
+        </button>
+        <button class="nav-btn user-btn shadow-btn" id="btn-profile">
+            <img src="https://i.pravatar.cc/100?img=11" alt="Profile">
+        </button>
+    </nav>
+
+    <!-- App Container / Bottom Sheet -->
+    <main class="bottom-sheet">
+        <div class="sheet-handle"></div>
+
+        <!-- Role Toggle (Ride / Drive) -->
+        <div class="role-tabs">
+            <button class="tab-btn active" id="tab-ride">Ride</button>
+            <button class="tab-btn" id="tab-drive">Drive</button>
+        </div>
+
+        <!-- Ride View (Passenger) -->
+        <div id="view-ride" class="view-panel active">
+            <h1 class="greeting">Where to?</h1>
+            
+            <div class="search-box interactive" id="btn-search-dest">
+                <div class="search-icon"><ion-icon name="search"></ion-icon></div>
+                <div class="search-text">Enter destination</div>
+                <div class="time-chip">
+                    <ion-icon name="time"></ion-icon> Now
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="quick-links">
+                <button class="quick-link-btn"><div class="ql-icon"><ion-icon name="home"></ion-icon></div>Home</button>
+                <button class="quick-link-btn"><div class="ql-icon"><ion-icon name="briefcase"></ion-icon></div>Work</button>
+                <button class="quick-link-btn"><div class="ql-icon"><ion-icon name="airplane"></ion-icon></div>Airport</button>
+                <button class="quick-link-btn"><div class="ql-icon"><ion-icon name="cart"></ion-icon></div>Malls</button>
+            </div>
+
+            <!-- Promo Banner -->
+            <div class="promo-banner">
+                <div class="promo-text">
+                    <h4>Instant Guarantee</h4>
+                    <p>Match in 3 mins or get ₹50 off</p>
+                </div>
+                <div class="promo-img"><ion-icon name="flash"></ion-icon></div>
+            </div>
+            
+            <!-- Live Status -->
+            <div class="live-status-text">
+                <span class="pulsing-dot-small"></span> 18 cars passing near you
+            </div>
+
+            <!-- Recent Destinations -->
+            <ul class="recent-list">
+                <li class="recent-item">
+                    <div class="recent-icon"><ion-icon name="location"></ion-icon></div>
+                    <div class="recent-details">
+                        <div class="recent-title">Cyber Hub</div>
+                        <div class="recent-subtitle">DLF Phase 2, Gurugram</div>
+                    </div>
+                </li>
+                <li class="recent-item">
+                    <div class="recent-icon"><ion-icon name="location"></ion-icon></div>
+                    <div class="recent-details">
+                        <div class="recent-title">Indira Gandhi Airport (T3)</div>
+                        <div class="recent-subtitle">New Delhi</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Drive View (Driver) -->
+        <div id="view-drive" class="view-panel hidden">
+            <div class="driver-status">
+                <h2>You're Offline</h2>
+                <p>Broadcast your route to pick up passing riders.</p>
+            </div>
+            
+            <!-- Daily Summary Widget -->
+            <div class="earnings-card">
+                <div class="earning-stat">
+                    <h3>₹450</h3>
+                    <p>Earned Today</p>
+                </div>
+                <div class="earning-stat right">
+                    <h3>3</h3>
+                    <p>Trips Shared</p>
+                </div>
+            </div>
+
+            <!-- Custom Route Input -->
+            <div class="input-stacked">
+                <div class="input-row">
+                    <div class="dot-icon start"></div>
+                    <input type="text" value="Current Location" readonly class="uber-input readonly">
+                </div>
+                <div class="vertical-line"></div>
+                <div class="input-row">
+                    <div class="dot-icon dest"></div>
+                    <input type="text" placeholder="Where are you heading?" id="driver-dest" class="uber-input">
+                </div>
+            </div>
+
+            <!-- Surge/Demand Alert -->
+            <div class="surge-alert">
+                <ion-icon name="trending-up"></ion-icon>
+                <div>High demand towards Cyber Hub. +₹40 bonus.</div>
+            </div>
+
+            <!-- Seat Picker -->
+            <div class="seat-picker">
+                <span>Available Seats</span>
+                <div class="counter-group">
+                    <button class="icon-toggle" id="seat-minus"><ion-icon name="remove"></ion-icon></button>
+                    <span id="seat-count">3</span>
+                    <button class="icon-toggle" id="seat-plus"><ion-icon name="add"></ion-icon></button>
+                </div>
+            </div>
+
+            <!-- Preferences / Options -->
+            <div class="preference-list">
+                <div class="pref-item">
+                    <div class="pref-text">
+                        <h4>Auto-Accept Matches</h4>
+                        <p>Automatically accept riders on your exact route.</p>
+                    </div>
+                    <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+                </div>
+                <div class="pref-item">
+                    <div class="pref-text">
+                        <h4>Female Riders Only</h4>
+                        <p>Only match with verified female accounts.</p>
+                    </div>
+                    <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+                </div>
+            </div>
+
+            <button class="black-btn full-width" id="btn-go-online">GO ONLINE</button>
+        </div>
+
+        <!-- Searching overlay (pops up when clicking destination) -->
+        <div id="view-matches" class="view-panel hidden">
+            <div class="sheet-header">
+                <button class="icon-btn" id="btn-back"><ion-icon name="arrow-back"></ion-icon></button>
+                <h3>Choose a Ride</h3>
+            </div>
+
+            <div class="ride-options">
+                <!-- Vehicle Option 1 -->
+                <div class="ride-option selected">
+                    <div class="car-img"><img src="https://www.uber-assets.com/image/upload/f_auto,q_auto:eco,c_fill,w_150,h_150/v1649914471/assets/89/8e4239-5e7d-4114-81cb-59bcfaea8556/original/Uber_Auto_150x150_pixels_Desktop.png" alt="Auto"></div>
+                    <div class="option-details">
+                        <h4>UsiWaqt Auto <ion-icon name="person"></ion-icon> 1</h4>
+                        <p>1 min away • Amit</p>
+                    </div>
+                    <div class="option-price">₹45</div>
+                </div>
+
+                <!-- Vehicle Option 2 -->
+                <div class="ride-option">
+                    <div class="car-img"><img src="https://www.uber-assets.com/image/upload/f_auto,q_auto:eco,c_fill,h_368,w_552/v1583853120/assets/f6/78df25-dd3a-4a6c-9c7a-9cb8bf1b3a39/original/UberHatch_1_368x230_pixels.png" alt="Mini"></div>
+                    <div class="option-details">
+                        <h4>UsiWaqt Pool <ion-icon name="person"></ion-icon> 2</h4>
+                        <p>3 mins away • Priya (2 seats left)</p>
+                    </div>
+                    <div class="option-price">₹120</div>
+                </div>
+            </div>
+
+            <div class="payment-row">
+                <div class="payment-method">
+                    <ion-icon name="cash-outline"></ion-icon> Cash
+                </div>
+                <button class="black-btn confirm-btn">Confirm Instant Ride</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Drawer Overlay -->
+    <div id="drawer-overlay" class="drawer-overlay"></div>
+
+    <!-- Left Menu Drawer -->
+    <div id="side-menu" class="side-drawer left">
+        <div class="drawer-header">
+            <h3>Menu</h3>
+            <button class="close-btn icon-btn" id="close-menu"><ion-icon name="close"></ion-icon></button>
+        </div>
+        <div class="menu-items">
+            <a href="#" class="menu-link"><ion-icon name="time-outline"></ion-icon> Your Trips</a>
+            <a href="#" class="menu-link"><ion-icon name="wallet-outline"></ion-icon> Wallet <span>₹120</span></a>
+            <a href="#" class="menu-link"><ion-icon name="shield-checkmark-outline"></ion-icon> Trust & Safety</a>
+            <a href="#" class="menu-link" id="btn-open-settings"><ion-icon name="settings-outline"></ion-icon> Settings</a>
+        </div>
+    </div>
+
+    <!-- Right Profile Drawer -->
+    <div id="profile-panel" class="side-drawer right">
+        <div class="drawer-header">
+            <h3>Profile</h3>
+            <button class="close-btn icon-btn" id="close-profile"><ion-icon name="close"></ion-icon></button>
+        </div>
+        <div class="profile-content">
+            <img src="https://i.pravatar.cc/100?img=11" alt="Profile" class="profile-lg-img">
+            <h2>Rajiv Sharma</h2>
+            <div class="profile-stats">
+                <div class="stat-pill"><ion-icon name="star" class="text-gold"></ion-icon> 4.95</div>
+                <div class="stat-pill">120 Trips</div>
+            </div>
+            
+            <div class="impact-card">
+                <div class="impact-icon"><ion-icon name="leaf" class="text-green"></ion-icon></div>
+                <div>
+                    <h4>14 kg CO₂ Saved</h4>
+                    <p>By sharing your commute</p>
+                </div>
+            </div>
+            
+            <button class="black-btn full-width edit-profile-btn" id="btn-open-edit-profile">Edit Profile</button>
+            <button class="black-btn full-width logout-btn">Log out</button>
+        </div>
+    </div>
+
+    <!-- Driver Active HUD -->
+    <div id="driver-hud" class="driver-hud hidden">
+        <div class="hud-top">
+            <div class="status-pill online">Finding Riders...</div>
+            <button class="icon-btn shadow-btn" id="btn-offline"><ion-icon name="close"></ion-icon></button>
+        </div>
+        
+        <!-- Incoming Request Card -->
+        <div id="incoming-request" class="request-popup hidden">
+            <div class="req-timer" id="req-timer"></div>
+            <div class="req-header">
+                <div class="req-title">New Rider Found!</div>
+                <div class="req-price">+₹65</div>
+            </div>
+            <div class="req-route">
+                <p><strong>Pickup:</strong> Subhash Chowk (2 min deviation)</p>
+                <p><strong>Dropoff:</strong> Appu Ghar (On your route)</p>
+            </div>
+            <div class="req-actions">
+                <button class="hud-btn decline" id="btn-decline">Decline</button>
+                <button class="hud-btn accept" id="btn-accept">Accept Request</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Full Screen Modal -->
+    <div id="settings-modal" class="full-screen-modal">
+        <div class="modal-header">
+            <button class="icon-btn" id="close-settings"><ion-icon name="arrow-back"></ion-icon></button>
+            <h2>Settings</h2>
+        </div>
+        <div class="modal-body">
+            <div class="setting-group">
+                <h3>Account</h3>
+                <div class="setting-item">Payment Methods <ion-icon name="chevron-forward"></ion-icon></div>
+                <div class="setting-item">Saved Places <ion-icon name="chevron-forward"></ion-icon></div>
+            </div>
+            <div class="setting-group">
+                <h3>App Preferences</h3>
+                <div class="setting-item">Notifications <ion-icon name="chevron-forward"></ion-icon></div>
+                <div class="setting-item">Language (English) <ion-icon name="chevron-forward"></ion-icon></div>
+                <div class="setting-item">Dark Mode 
+                    <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Full Screen Modal -->
+    <div id="edit-profile-modal" class="full-screen-modal">
+        <div class="modal-header">
+            <button class="icon-btn" id="close-edit-profile-modal"><ion-icon name="arrow-back"></ion-icon></button>
+            <h2>Edit Profile</h2>
+        </div>
+        <div class="modal-body">
+            <div class="profile-pic-edit">
+                <img src="https://i.pravatar.cc/100?img=11" alt="Profile" class="profile-lg-img">
+                <br>
+                <button class="black-btn" style="padding: 0.5rem 1rem; margin-top: 0.5rem;">Change Photo</button>
+            </div>
+            
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" class="form-input" value="Rajiv Sharma">
+            </div>
+            
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" class="form-input" value="+91 98765 43210" disabled>
+            </div>
+            
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" class="form-input" value="rajiv@example.com">
+            </div>
+
+            <button class="black-btn full-width" style="margin-top: auto; margin-bottom: 2rem;" id="btn-save-profile">Save Changes</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="backend-config.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js');
+        });
+      }
+    </script>
+</body>
+</html>
